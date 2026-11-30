@@ -1,7 +1,7 @@
 export default function NotFound () {
     return (
         <>
-            NotFound
+            ไม่พบ Pokemon
         </>
     )
 }

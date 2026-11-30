@@ -8,7 +8,7 @@ export default function MainLayout() {
             <div className="w-full">
                 <Header />
             </div>
-            <div className="mr-auto ml-auto max-w-[95%] w-full">
+            <div className="mr-auto ml-auto max-w-[95%] w-full mt-6">
                 <Outlet />
             </div>
         </div>

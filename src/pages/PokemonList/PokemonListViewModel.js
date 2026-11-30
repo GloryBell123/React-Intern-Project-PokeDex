@@ -3,27 +3,50 @@ import {getPokemon} from "../../services/services.jsx";
 
 export default function PokemonListViewModel() {
   const [pokemon, setPokemon] = useState([]);
-  const [isLoading, setIsLoading] = useState();
+  const [count, setCount] = useState();
+  const [next, setNext] = useState(null);
+  const [previous, setPrevious] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    try {
-      async function getPokemonData() {
-        setIsLoading(true);
-        const data = await getPokemon(20, 0); // limit, offset
+  const [limit, setLimit] = useState(20);
+  const [offset, setOffset] = useState(0);
 
-        setPokemon(data.results);
-        setIsLoading(false);
-        
+  useEffect(() => {
+    async function getPokemonData() {
+      try {
+      setIsLoading(true);
+      const data = await getPokemon(limit, offset); // limit, offset
+
+      setCount(data.count);
+      setNext(data.next);
+      setPrevious(data.previous);
+      setPokemon(data.results);
+      setIsLoading(false);
+      console.log("Render จาก ViewModel :", data);
+      } catch (error) {
+      setError(error.message);
       }
+    }
 
       getPokemonData();
-    } catch (error) {
-      setError(error.message);
-    }
-    }, []); // ทำงานครั้งเดียวเมื่อ render ครั้งแรก
+    }, [limit, offset]);
+
+  const nextButton = () => {
+    if (!next) return; // !next = null (หน้าท้าย)
+    const url = new URL(next);
+    const offset = Number(url.searchParams.get("offset"));
+    setOffset(offset);
+  };
+
+  const previousButton = () => {
+    if (!previous) return; // !previous = null (หน้าแรก)
+    const url = new URL(previous);
+    const offset = Number(url.searchParams.get("offset"));
+    setOffset(offset);
+  }
 
   return (
-    {pokemon, isLoading, error}
+    {count, pokemon, isLoading, error, limit, setLimit, offset, setOffset, nextButton, next, previousButton, previous}
   );
 }

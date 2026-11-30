@@ -1,7 +1,6 @@
+import { useParams } from "react-router"
+
 export default function PokemonDetailView () {
-    return (
-        <>
-            PokemonDetailView
-        </>
-    )
+    const {  nameOrId   } = useParams();
+    return ( nameOrId )
 }
