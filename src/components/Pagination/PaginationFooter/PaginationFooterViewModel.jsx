@@ -1,8 +1,7 @@
-export default function PaginationFooterViewModel ({count, limit, offset, setOffset, next, nextButton, previous, previousButton, isLoading}) {
-    let totalPage = Math.ceil(count/limit);
-    const page = Math.floor(offset / limit) + 1;
+import { pageCalc } from '../../../utils/Utils.jsx';
 
-    let last_offset = Math.max(0, (totalPage - 1) * limit)
+export default function PaginationFooterViewModel ({count, limit, offset, setOffset, next, nextButton, previous, previousButton, isLoading}) {
+    const { totalPage, page, last_offset } = pageCalc(count, limit, offset);
 
     return (
         {totalPage, page, setOffset, next, nextButton, previous, previousButton, isLoading, last_offset, offset, limit}

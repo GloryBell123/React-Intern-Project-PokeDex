@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import {getPokemon} from "../../services/services.jsx";
+import {getPokemon, getPokemonDetail} from "../../services/Services.jsx";
+import { getURL } from "../../utils/Utils.jsx";
 
 export default function PokemonListViewModel() {
   const [pokemon, setPokemon] = useState([]);
+  const [detail, setDetail] = useState([]);
   const [count, setCount] = useState();
   const [next, setNext] = useState(null);
   const [previous, setPrevious] = useState(null);
@@ -12,6 +14,27 @@ export default function PokemonListViewModel() {
   const [limit, setLimit] = useState(20);
   const [offset, setOffset] = useState(0);
 
+  const typeColor = {
+  grass: "bg-[#4d9a4f] text-white",
+  fire: "bg-[#e0632a] text-white",
+  water: "bg-[#3b7fd0] text-white",
+  poison: "bg-[#9b59b6] text-white",
+  electric: "bg-yellow-500 text-white",
+  flying: "bg-[#7d92d8] text-white",
+  bug: "bg-[#859a1b] text-white",
+  ground: "bg-[#8b4513] text-white",
+  normal: "bg-[#8e8d80] text-white",
+  fairy: "bg-[#ee99ee] text-white",
+  fighting: "bg-[#bb5544] text-white",
+  psychic: "bg-[#ff5599] text-white",
+  rock: "bg-[#bbaa66] text-white",
+  ghost: "bg-[#6666bb] text-white",
+  dragon: "bg-[#7766ee] text-white",
+  steel: "bg-[#aaaabb] text-white",
+  ice: "bg-[#66ccff] text-white",
+  dark: "bg-[#775544] text-white",
+  };
+  
   useEffect(() => {
     async function getPokemonData() {
       try {
@@ -22,8 +45,13 @@ export default function PokemonListViewModel() {
       setNext(data.next);
       setPrevious(data.previous);
       setPokemon(data.results);
+
+      const detail = await Promise.all(data.results.map((item) => getPokemonDetail(item.url)));
+      setDetail(detail);
+      console.log(detail);
+
+
       setIsLoading(false);
-      console.log("Render จาก ViewModel :", data);
       } catch (error) {
       setError(error.message);
       }
@@ -34,19 +62,19 @@ export default function PokemonListViewModel() {
 
   const nextButton = () => {
     if (!next) return; // !next = null (หน้าท้าย)
-    const url = new URL(next);
-    const offset = Number(url.searchParams.get("offset"));
+    const { offset } = getURL(next);
     setOffset(offset);
+    console.log(pokemon.map((item) => item.url));
   };
 
   const previousButton = () => {
     if (!previous) return; // !previous = null (หน้าแรก)
-    const url = new URL(previous);
-    const offset = Number(url.searchParams.get("offset"));
+    const { offset } = getURL(previous);
     setOffset(offset);
   }
 
+
   return (
-    {count, pokemon, isLoading, error, limit, setLimit, offset, setOffset, nextButton, next, previousButton, previous}
+    {count, pokemon, detail, isLoading, error, limit, setLimit, offset, setOffset, nextButton, next, previousButton, previous, typeColor}
   );
 }
