@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { typeColor } from "../../utils/Utils.jsx";
 
 export default function PokemonDetailView() {
-  const { isLoading, detail, species } = PokemonDetailViewModel();
+  const { isLoading, detail, species, retryPokemonDetail } = PokemonDetailViewModel();
 
   return (
     //   ใส่ ? เสมอ กัน error {detail?.name}
@@ -20,6 +20,7 @@ export default function PokemonDetailView() {
             </Link>
           </div>
 
+            {/* Top Section */}
           <div className="border-3 border-gray-300 rounded-lg flex flex-col md:flex-row bg-white p-7 md:gap-10">
             {/* บน md:ซ้าย */}
             <div className="bg-[#efece7] flex items-center justify-center py-3 md:py-10 md:px-5 lg:py-15 lg:px-10 rounded-lg">
@@ -65,45 +66,45 @@ export default function PokemonDetailView() {
                 <div className="mt-3">
                     <div className="flex flex-row items-center gap-3">
                         <div className="text-[#5d6169] font-semibold text-[20px] w-50">HP</div>
-                        <div className="w-full h-4 bg-[#efece7] rounded-full">
-                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "hp")?.base_stat}%`}}></div>
+                        <div className="w-full overflow-hidden h-4 bg-[#efece7] rounded-full">
+                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "hp")?.base_stat/255*100}%`}}></div>
                         </div>
-                        <div className="text-black font-semibold text-[20px] ml-10 ">{detail?.stats?.find((s) => s.stat.name ==="hp")?.base_stat}</div>
+                        <div className="text-black font-semibold text-[20px] w-25 text-right">{detail?.stats?.find((s) => s.stat.name ==="hp")?.base_stat}</div>
                     </div>
                     <div className="flex flex-row items-center gap-3">
                         <div className="text-[#5d6169] font-semibold text-[20px] w-50">Attack</div>
-                        <div className="w-full h-4 bg-[#efece7] rounded-full">
-                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "attack")?.base_stat}%`}}></div>
+                        <div className="w-full overflow-hidden h-4 bg-[#efece7] rounded-full">
+                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "attack")?.base_stat/255*100}%`}}></div>
                         </div>
-                        <div className="text-black font-semibold text-[20px] ml-10 ">{detail?.stats?.find((s) => s.stat.name ==="attack")?.base_stat}</div>
+                        <div className="text-black font-semibold text-[20px] w-25 text-right">{detail?.stats?.find((s) => s.stat.name ==="attack")?.base_stat}</div>
                     </div>
                     <div className="flex flex-row items-center gap-3">
                         <div className="text-[#5d6169] font-semibold text-[20px] w-50">Defense</div>
-                        <div className="w-full h-4 bg-[#efece7] rounded-full">
-                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "defense")?.base_stat}%`}}></div>
+                        <div className="w-full overflow-hidden h-4 bg-[#efece7] rounded-full">
+                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "defense")?.base_stat/255*100}%`}}></div>
                         </div>
-                        <div className="text-black font-semibold text-[20px] ml-10 ">{detail?.stats?.find((s) => s.stat.name ==="defense")?.base_stat}</div>
+                        <div className="text-black font-semibold text-[20px] w-25 text-right">{detail?.stats?.find((s) => s.stat.name ==="defense")?.base_stat}</div>
                     </div>
                     <div className="flex flex-row items-center gap-3">
                         <div className="text-[#5d6169] font-semibold text-[20px] w-50">Sp. Atk</div>
-                        <div className="w-full h-4 bg-[#efece7] rounded-full">
-                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "special-attack")?.base_stat}%`}}></div>
+                        <div className="w-full overflow-hidden h-4 bg-[#efece7] rounded-full">
+                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "special-attack")?.base_stat/255*100}%`}}></div>
                         </div>
-                        <div className="text-black font-semibold text-[20px] ml-10 ">{detail?.stats?.find((s) => s.stat.name ==="special-attack")?.base_stat}</div>
+                        <div className="text-black font-semibold text-[20px] w-25 text-right">{detail?.stats?.find((s) => s.stat.name ==="special-attack")?.base_stat}</div>
                     </div>
                     <div className="flex flex-row items-center gap-3">
                         <div className="text-[#5d6169] font-semibold text-[20px] w-50">Sp. Def</div>
-                        <div className="w-full h-4 bg-[#efece7] rounded-full">
-                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "special-defense")?.base_stat}%`}}></div>
+                        <div className="w-full overflow-hidden h-4 bg-[#efece7] rounded-full">
+                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "special-defense")?.base_stat/255*100}%`}}></div>
                         </div>
-                        <div className="text-black font-semibold text-[20px] ml-10 ">{detail?.stats?.find((s) => s.stat.name ==="special-defense")?.base_stat}</div>
+                        <div className="text-black font-semibold text-[20px] w-25 text-right">{detail?.stats?.find((s) => s.stat.name ==="special-defense")?.base_stat}</div>
                     </div>
                     <div className="flex flex-row items-center gap-3">
                         <div className="text-[#5d6169] font-semibold text-[20px] w-50">Speed</div>
-                        <div className="w-full h-4 bg-[#efece7] rounded-full">
-                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "speed")?.base_stat}%`}}></div>
+                        <div className="w-full overflow-hidden h-4 bg-[#efece7] rounded-full">
+                            <div className={"h-full bg-[#d7262e] rounded-full"} style={{ width: `${detail?.stats?.find((s) => s.stat.name === "speed")?.base_stat/255*100}%`}}></div>
                         </div>
-                        <div className="text-black font-semibold text-[20px] ml-10 ">{detail?.stats?.find((s) => s.stat.name ==="speed")?.base_stat}</div>
+                        <div className="text-black font-semibold text-[20px] w-25 text-right">{detail?.stats?.find((s) => s.stat.name ==="speed")?.base_stat}</div>
                     </div>
                 </div>
               </div>

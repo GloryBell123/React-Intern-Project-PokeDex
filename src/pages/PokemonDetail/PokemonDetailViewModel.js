@@ -13,25 +13,7 @@ export default function PokemonDetailViewModel () {
     const [notFound, setNotFound] = useState(false);
 
     useEffect(() => {
-    async function PokemonDetail() {
-      try {
-      setNotFound(false);
-      setIsLoading(true);
-      const data = await getPokemonByNameOrId(nameOrId);
-      const speciesData = await getPokemonSpecies(data.species.url);
-
-      setDetail(data);
-      setSpecies(speciesData);
-      console.log(speciesData); // *************************************************************
-      console.log(data);
-      } catch (error) {
-      setError(error.message);
-      setNotFound(true);
-      } finally {
-      setIsLoading(false);
-      }
-    }
-
+      
       PokemonDetail();
     }, [nameOrId]);
 
@@ -42,5 +24,27 @@ export default function PokemonDetailViewModel () {
         }
     }, [notFound]);
 
-    return {isLoading, detail, species}
+    async function PokemonDetail() {
+      try {
+      setNotFound(false);
+      setIsLoading(true);
+      const data = await getPokemonByNameOrId(nameOrId);
+      const speciesData = await getPokemonSpecies(data.species.url);
+
+      setDetail(data);
+      setSpecies(speciesData);
+      console.log(speciesData); // *************************************************************
+      } catch (error) {
+      setError(error.message);
+      setNotFound(true);
+      } finally {
+      setIsLoading(false);
+      }
+    }
+
+    async function retryPokemonDetail() {
+      PokemonDetail();
+    }
+
+    return {isLoading, detail, species, retryPokemonDetail}
 }
