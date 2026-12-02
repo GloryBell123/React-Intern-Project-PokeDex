@@ -19,4 +19,23 @@ async function getPokemonDetail(url) {
   return data;
 }
 
-export { getPokemon, getPokemonDetail };
+async function getPokemonByNameOrId(nameOrId) {
+  const url = `https://pokeapi.co/api/v2/pokemon/${nameOrId}`;
+  const response = await fetch(url);
+
+  await checkResponse(response);
+
+  const data = await response.json();
+  return data;
+}
+
+async function getPokemonSpecies(url) {
+  const response = await fetch(url);
+
+  await checkResponse(response);
+  
+  const data = await response.json();
+  return data;
+}
+
+export { getPokemon, getPokemonDetail, getPokemonByNameOrId, getPokemonSpecies };
