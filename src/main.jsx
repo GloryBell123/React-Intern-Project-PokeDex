@@ -7,6 +7,7 @@ import MainLayout from './components/MainLayout/MainLayout.jsx';
 import PokemonListView from "./pages/PokemonList/PokemonListView.jsx"
 import PokemonDetailView from "./pages/PokemonDetail/PokemonDetailView.jsx"
 import NotFound from "./pages/NotFound/NotFound.jsx"
+import FailLoading from './components/FailLoading/FailLoading.jsx';
 
 const router = createBrowserRouter([
 {
@@ -21,9 +22,13 @@ const router = createBrowserRouter([
         element: <PokemonDetailView />,
       },
       {
-        path: "*",                // Not Found Page
-        element: <NotFound />
-      }
+        path: "/NotFound",                // Not Found Page
+        element: <NotFound />,
+      },
+      {
+        path: "/*",                // Test Page -- รอลบ
+        element: <FailLoading />,
+      },
     ] }
 ]);
 

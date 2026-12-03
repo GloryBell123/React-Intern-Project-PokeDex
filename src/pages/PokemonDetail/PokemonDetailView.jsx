@@ -1,15 +1,17 @@
 import PokemonDetailViewModel from "./PokemonDetailViewModel.js";
 import { Link } from "react-router";
 import { typeColor } from "../../utils/Utils.jsx";
+import IsLoading from "../../components/IsLoading/IsLoading.jsx";
+import NotFound from "../NotFound/NotFound.jsx";
 
 export default function PokemonDetailView() {
-  const { isLoading, detail, species, retryPokemonDetail } = PokemonDetailViewModel();
+  const { isLoading, detail, species, error } = PokemonDetailViewModel();
 
   return (
     //   ใส่ ? เสมอ กัน error {detail?.name}
     <div>
       {isLoading ? (
-        <p>กำลังโหลด...</p>
+        <IsLoading />
       ) : (
         <div>
             
@@ -20,8 +22,12 @@ export default function PokemonDetailView() {
             </Link>
           </div>
 
-            {/* Top Section */}
-          <div className="border-3 border-gray-300 rounded-lg flex flex-col md:flex-row bg-white p-7 md:gap-10">
+            {error && !detail && (
+              <NotFound />
+            )}
+            
+            {detail && (
+              <div className="border-3 border-gray-300 rounded-lg flex flex-col md:flex-row bg-white p-7 md:gap-10">
             {/* บน md:ซ้าย */}
             <div className="bg-[#efece7] flex items-center justify-center py-3 md:py-10 md:px-5 lg:py-15 lg:px-10 rounded-lg">
               <img
@@ -110,6 +116,7 @@ export default function PokemonDetailView() {
               </div>
             </div>
           </div>
+            )}
         </div>
       )}
     </div>

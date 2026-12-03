@@ -27,7 +27,6 @@ export default function PokemonListViewModel() {
 
       const detail = await Promise.all(data.results.map((item) => getPokemonDetail(item.url)));
       setDetail(detail);
-      console.log(detail);
 
 
       setIsLoading(false);
@@ -43,7 +42,6 @@ export default function PokemonListViewModel() {
     if (!next) return; // !next = null (หน้าท้าย)
     const { offset } = getURL(next);
     setOffset(offset);
-    console.log(pokemon.map((item) => item.url));
   };
 
   const previousButton = () => {

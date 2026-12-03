@@ -3,7 +3,7 @@ import {typeColor} from "../../../../utils/Utils.jsx";
 
 const PokemonCardView = ({ item, detail }) => {
   return (
-    <div className="flex flex-col border-3 border-gray-300 rounded-lg p-2 hover:border-red-500 hover:border-2">
+    <div className="flex flex-col border-3 border-gray-300 rounded-lg p-2 hover:border-red-500 hover:border-2 bg-white">
       <div className="bg-[#efece7] flex items-center justify-center py-5 rounded-lg">
         <img
           src={detail.find((d) => d.name === item.name)?.sprites?.front_default}
