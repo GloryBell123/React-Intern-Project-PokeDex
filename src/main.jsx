@@ -26,7 +26,7 @@ const router = createBrowserRouter([
         element: <NotFound />,
       },
       {
-        path: "/*",                // Test Page -- รอลบ
+        path: "/*",
         element: <FailLoading />,
       },
     ] }

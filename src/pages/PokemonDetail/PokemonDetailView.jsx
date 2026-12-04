@@ -15,7 +15,7 @@ export default function PokemonDetailView() {
       ) : (
         <div>
           {/* Header Link */}
-          <div className="text-[#b31d4b] mb-4">
+          <div className="text-[#b31d4b] mb-2 md:mb-4">
             <Link
               to="/"
               className="text-[#b31d4b] hover:text-[#5d6169] text-[20px] font-bold"
@@ -62,26 +62,26 @@ export default function PokemonDetailView() {
                   })}
                 </div>
                 <div className="grid grid-cols-2 md:flex md:flex-row gap-4 justify-between">
-                  <div className="mb-1 bg-[#efece7] py-3 pl-6 flex-2 rounded-2xl text-[#5d6169] text-[18px]">
+                  <div className="mb-1 bg-[#efece7] py-3 pl-4 md:pl-6 flex-2 rounded-2xl text-[#5d6169] text-[16px] md:text-[18px]">
                     ส่วนสูง
                     <div className="font-bold text-[18px] lg:text-[25px] text-black">
                       {(detail?.height / 10).toFixed(1)} ม.
                     </div>
                   </div>
-                  <div className="mb-1 bg-[#efece7] py-3 pl-6 flex-2 rounded-2xl text-[#5d6169] text-[18px]">
+                  <div className="mb-1 bg-[#efece7] py-3 pl-4 md:pl-6 flex-2 rounded-2xl text-[#5d6169] text-[16px] md:text-[18px]">
                     น้ำหนัก
                     <div className="font-bold text-[18px] lg:text-[25px] text-black">
                       {(detail?.weight / 10).toFixed(1)} กก.
                     </div>
                   </div>
-                  <div className="mb-1 bg-[#efece7] py-3 pl-6 flex-3 rounded-2xl text-[#5d6169] text-[18px]">
+                  <div className="mb-1 bg-[#efece7] py-3 pl-4 md:pl-6 flex-3 rounded-2xl text-[#5d6169] text-[16px] md:text-[18px]">
                     ความสามารถ
                     <div className="font-bold text-[18px] lg:text-[25px] text-black">
                       {detail?.abilities?.find((a) => a.is_hidden === false)
                         ?.ability.name || "ไม่มี"}
                     </div>
                   </div>
-                  <div className="mb-1 bg-[#efece7] py-3 pl-6 flex-3 rounded-2xl text-[#5d6169] text-[18px]">
+                  <div className="mb-1 bg-[#efece7] py-3 pl-4 md:pl-6 flex-3 rounded-2xl text-[#5d6169] text-[16px] md:text-[18px]">
                     ความสามารถซ่อน
                     <div className="font-bold text-[18px] lg:text-[25px] text-black">
                       {detail?.abilities?.find((a) => a.is_hidden === true)
