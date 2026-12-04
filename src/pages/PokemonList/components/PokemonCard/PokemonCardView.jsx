@@ -1,5 +1,5 @@
-import { Link } from "react-router"
-import {typeColor} from "../../../../utils/Utils.jsx";
+import { Link } from "react-router";
+import { typeColor } from "../../../../utils/Utils.jsx";
 
 const PokemonCardView = ({ item, detail }) => {
   return (
@@ -11,11 +11,13 @@ const PokemonCardView = ({ item, detail }) => {
           className="w-24 h-24 md:w-30 md:h-30 lg:w-36 lg:h-36 rounded-full object-cover bg-white"
         />
       </div>
-      
+
       <div className="text-[#5d6169] ml-3">
         #{String(detail.find((d) => d.name === item.name)?.id).padStart(3, "0")}
       </div>
-      <div className="font-semibold text-[25px] capitalize ml-3">{item.name}</div>
+      <div className="font-semibold text-[25px] capitalize ml-3">
+        {item.name}
+      </div>
       <div className="my-2 lg:ml-3 flex justify-center gap-1">
         {detail
           .find((d) => d.name === item.name)
@@ -32,7 +34,10 @@ const PokemonCardView = ({ item, detail }) => {
           })}
       </div>
       <div className="flex justify-center mt-auto">
-        <Link to={`/pokemon/${item.name}`} className= "border-2 border-gray-300 hover:bg-gray-500 hover:text-white py-1 px-3 md:px-7 lg:px-8 xl:px-10 2xl:px-18 rounded-full cursor-pointer">
+        <Link
+          to={`/pokemon/${item.name}`}
+          className="border-2 border-gray-300 hover:bg-gray-500 hover:text-white py-1 px-3 md:px-7 lg:px-8 xl:px-10 2xl:px-18 rounded-full cursor-pointer"
+        >
           ดูรายละเอียด
         </Link>
       </div>
